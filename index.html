@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canteen POS — Street Foods</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🍢</div>
+      <div>
+        <h1>Canteen POS</h1>
+        <span>Street Foods Station</span>
+      </div>
+    </div>
+    <div class="header-time">
+      <span id="clock">--:--:--</span>
+      <span id="date-display"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- MENU SELECTION -->
+    <section>
+      <div class="section-title">📋 Menu — Tap to select</div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- ADD NEW FOOD ITEM -->
+    <section>
+      <div class="section-title">🆕 Add New Food Item to Menu</div>
+      <div class="order-form">
+        <div class="form-row new-food-row">
+          <div class="field">
+            <label>Food Name</label>
+            <input type="text" id="newFoodName" placeholder="e.g. Hotdog">
+          </div>
+          <div class="field">
+            <label>Emoji Icon</label>
+            <input type="text" id="newFoodEmoji" placeholder="e.g. 🌭" maxlength="2">
+          </div>
+          <div class="field">
+            <label>Price (₱)</label>
+            <input type="number" id="newFoodPrice" placeholder="e.g. 30" min="1">
+          </div>
+          <button class="btn btn-add-food" onclick="addNewFood()">+ Add to Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD ITEM FORM -->
+    <section>
+      <div class="section-title">➕ Add to Order</div>
+      <div class="order-form">
+        <div class="form-row">
+          <div class="field">
+            <label>Choice</label>
+            <select id="choiceSelect"></select>
+          </div>
+          <div class="field">
+            <label>Quantity</label>
+            <input type="number" id="qtyInput" min="1" value="1" placeholder="1">
+          </div>
+          <button class="btn btn-primary" onclick="addItem()">Add Item</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside>
+    <div class="receipt-header">
+      <h2>Current Order <span class="order-count" id="orderCount">0</span></h2>
+    </div>
+
+    <div class="order-list" id="orderList">
+      <div class="empty-state" id="emptyState">
+        <span class="big-icon">🛒</span>
+        <span>No items yet.<br>Select from the menu!</span>
+      </div>
+    </div>
+
+    <div class="receipt-totals" id="totalsSection" style="display:none;">
+      <div class="total-row">
+        <span>Items</span>
+        <span id="itemCount">0</span>
+      </div>
+      <div class="total-row grand">
+        <span>Total</span>
+        <span id="grandTotal">₱0</span>
+      </div>
+    </div>
+
+    <div class="payment-section">
+      <div class="payment-label">Payment</div>
+      <div class="payment-row">
+        <input type="number" id="cashInput" placeholder="Enter cash (₱)" min="0">
+        <button class="btn btn-pay" onclick="processPayment()">Pay!</button>
+      </div>
+      <div class="change-display" id="changeDisplay"></div>
+      <button class="btn btn-clear" onclick="clearOrder()">🗑 Clear Order</button>
+    </div>
+  </aside>
+
+  <div id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
